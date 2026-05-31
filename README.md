@@ -1,48 +1,82 @@
-# Jay's Yard Hustle — Website Mockup
+# Aarah Digital Studio
 
-A single-page mockup site for **Jay's Yard Hustle**, a lawn care business in Katy, TX.
-Built as a pitch piece to show what a clean, trustworthy, mobile-friendly site could look like.
+A modern, visually stunning portfolio website for Aarah Digital Studio - a creative digital agency based in Sri Lanka.
 
-## Stack
-- Plain HTML, CSS, and JS — no build step, no dependencies.
-- Inter font via Google Fonts.
-- Mobile-first responsive design with a sticky **Call / Text / Quote** bar on phones.
+## Tech Stack
 
-## Files
-- `index.html` — all page content
-- `styles.css` — styling and responsive layout
-- `script.js` — mobile nav + quote form handling
-- `README.md` — this file
+- **React 18** - UI framework
+- **Vite** - Build tool and dev server
+- **Three.js / React Three Fiber** - 3D graphics and animations
+- **Framer Motion** - Scroll-triggered animations and transitions
+- **Tailwind CSS** - Utility-first styling
 
-## Sections
-1. Hero with phone CTAs and a social proof card
-2. Services grid (mowing, hedges, cleanup, sod, move-in/out, custom)
-3. About Jay
-4. Gallery (placeholder gradients — replace with real photos)
-5. Reviews
-6. Free quote form
-7. Footer with hours and service area
-8. Sticky mobile CTA bar (Call / Text / Get Quote)
+## Features
 
-## Preview locally
-Just open `index.html` in a browser. No build step needed.
+- Interactive 3D hero section with floating geometric shapes
+- Smooth scroll-triggered animations throughout
+- Dark theme with purple/blue gradients and glassmorphism effects
+- Fully responsive design (mobile + desktop)
+- Modern glassmorphism UI elements
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+ (recommended: v22)
+- npm
+
+### Installation
 
 ```bash
-# Optional: serve with Python so links resolve cleanly
-python3 -m http.server 8000
-# then visit http://localhost:8000
+npm install
 ```
 
-## Deploy (GitHub Pages, free)
-1. Push this repo to GitHub.
-2. In repo Settings → Pages, set Source to `main` branch / root.
-3. Your site will be live at `https://<your-username>.github.io/<repo-name>/`.
+### Development
 
-## Things to replace before launch
-- **Phone number** — currently `(832) 555-0123` placeholder. Update in `index.html` (search for `8325550123`).
-- **Email** — `jay@jaysyardhustle.com` placeholder. Update in `index.html`.
-- **Photos** — replace gallery gradient placeholders and the "Photo of Jay" frame with real images.
-- **Reviews** — swap the example reviews for real ones (with permission).
-- **Quote form** — currently shows a demo confirmation only. Wire up to a real form handler (e.g.,
-  [Formspree](https://formspree.io/), [Netlify Forms](https://docs.netlify.com/forms/setup/), or your own backend) in `script.js`.
-- **Service area / pricing** — adjust the cities and "From $X" prices in `index.html` to match Jay's actual rates.
+```bash
+npm run dev
+```
+
+The dev server will start at `http://localhost:5173`.
+
+### Build
+
+```bash
+npm run build
+```
+
+Production files will be output to the `dist/` directory.
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+## Project Structure
+
+```
+src/
+  components/
+    Loader.jsx      - Loading animation
+    Navbar.jsx      - Fixed navigation with glassmorphism
+    Hero.jsx        - Full-viewport hero with 3D scene
+    Scene3D.jsx     - React Three Fiber 3D elements
+    Services.jsx    - Services grid with scroll animations
+    Portfolio.jsx   - Portfolio gallery with hover effects
+    About.jsx       - Studio story section
+    Contact.jsx     - Contact form and social links
+    Footer.jsx      - Site footer
+  App.jsx           - Main layout
+  main.jsx          - Entry point
+  index.css         - Global styles and Tailwind
+```
+
+## Contact
+
+- WhatsApp: +94 78 206 7248
+- Email: dawanshashi@gmail.com
+
+## License
+
+All rights reserved. (c) 2024 Aarah Digital Studio.

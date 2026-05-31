@@ -1,0 +1,7 @@
+{
+  "task_id": "task-aarah-digital-studio",
+  "task_description": "Build a modern, fully animated 3D website for Aarah Digital Studio using React + Vite + Three.js (React Three Fiber). Replace existing static site with a new React project featuring 3D animated hero, scroll animations, glassmorphism dark theme, and all required business sections.",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001"],
+  "blocked_reason": null
+}

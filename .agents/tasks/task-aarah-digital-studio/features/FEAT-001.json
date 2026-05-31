@@ -1,0 +1,46 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Scaffold the complete Aarah Digital Studio website: remove existing files, set up Vite + React + Three.js project structure, install all dependencies, and build the full site with all sections (Hero with 3D scene, Services, Portfolio, About, Contact, Footer) including animations, responsive design, and dark theme.",
+  "status": "in_progress",
+  "steps": [
+    "Remove all existing files: /projects/sandbox/KIRO/index.html, /projects/sandbox/KIRO/styles.css, /projects/sandbox/KIRO/script.js, /projects/sandbox/KIRO/README.md",
+    "Create package.json with dependencies: react, react-dom, @react-three/fiber, @react-three/drei, three, framer-motion, tailwindcss, postcss, autoprefixer, @vitejs/plugin-react, vite",
+    "Create vite.config.js with React plugin configured",
+    "Create postcss.config.js with tailwindcss and autoprefixer plugins",
+    "Create tailwind.config.js configured to scan src/**/*.{js,jsx} with custom theme extending colors (deep purples, blues, accent colors for the dark theme)",
+    "Create index.html (Vite entry point) with proper meta tags, title 'Aarah Digital Studio', and root div",
+    "Create src/index.css with Tailwind directives (@tailwind base, components, utilities) plus custom styles for glassmorphism, scrollbar, and global dark theme",
+    "Create src/main.jsx as React entry point rendering App component",
+    "Create src/App.jsx as main layout component that imports and renders: Loader, Navbar, Hero, Services, Portfolio, About, Contact, Footer - with smooth scroll behavior",
+    "Create src/components/Loader.jsx - a modern loading animation (spinning 3D-like geometric shape or pulsing logo animation) that shows while the page loads, then fades out",
+    "Create src/components/Navbar.jsx - fixed/sticky navigation with glassmorphism background, studio name/logo on left, nav links (Services, Portfolio, About, Contact) on right, mobile hamburger menu with animated open/close",
+    "Create src/components/Hero.jsx - full-viewport hero section with: a React Three Fiber Canvas containing animated floating geometric shapes (icosahedrons, torus knots, octahedrons) with slow rotation and float animation; overlay text with studio name 'Aarah Digital Studio', tagline 'Crafting Digital Experiences That Inspire', and a CTA button; particle-like small spheres in the background; gradient overlay for readability",
+    "Create src/components/Scene3D.jsx - reusable 3D scene component with floating geometric shapes that respond to mouse movement (subtle parallax), used in the hero section. Shapes should have metallic/glass-like materials with purple/blue tones",
+    "Create src/components/Services.jsx - section showcasing 6 services (Logo Design, Branding, Website Design, Website Redesign, Social Media Design, SEO Optimization) as cards in a responsive grid. Each card has: a glassmorphism card style, an animated icon or small 3D element, service title, brief description. Cards should animate in on scroll using Framer Motion (staggered fade-up). Include a section header with animated underline",
+    "Create src/components/Portfolio.jsx - gallery section with placeholder cards (6-8 items) using gradient backgrounds labeled 'Project 1', 'Project 2', etc. Cards should have hover effects (scale, glow) and scroll-triggered animations. Include a note or comment that these are placeholders for real portfolio images",
+    "Create src/components/About.jsx - section telling the solo creative studio story. Content: passion-driven digital creative based in Sri Lanka, dedicated to crafting unique digital identities. Include a decorative 3D element or animated shape alongside the text. Use Framer Motion for scroll-triggered text reveal animations",
+    "Create src/components/Contact.jsx - section with: WhatsApp link (https://wa.me/94782067248) styled as a prominent button, email link (dawanshashi@gmail.com), and a simple contact form with Name, Email, Message fields and a Submit button (non-functional, just UI). Use glassmorphism card styling for the form",
+    "Create src/components/Footer.jsx - footer with studio name, navigation links, copyright '2024 Aarah Digital Studio', and social media icon placeholders",
+    "Run npm install to install all dependencies",
+    "Run npm run build to verify the project compiles successfully",
+    "Create README.md with project info: name, tech stack, how to run (npm install && npm run dev), build command, and brief description"
+  ],
+  "acceptance_criteria": [
+    "All old files (index.html, styles.css, script.js) are removed and replaced with new Vite project",
+    "npm install completes without errors",
+    "npm run build completes without errors producing a dist/ folder",
+    "All 6 sections are present in the source: Hero, Services, Portfolio, About, Contact, Footer",
+    "Three.js/React Three Fiber is used for 3D elements in the hero section",
+    "Framer Motion is used for scroll-triggered animations",
+    "Tailwind CSS is configured and used for styling",
+    "Dark theme with purple/blue color scheme is applied",
+    "Responsive design handles mobile and desktop viewports",
+    "Contact section includes WhatsApp link to +94 78 206 7248 and email dawanshashi@gmail.com"
+  ],
+  "verification": [
+    "cd /projects/sandbox/KIRO && npm run build"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
