@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { AnimatePresence } from 'framer-motion'
 import Loader from './components/Loader'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -20,7 +21,9 @@ function App() {
 
   return (
     <div className="bg-dark-950 min-h-screen">
-      {loading && <Loader />}
+      <AnimatePresence>
+        {loading && <Loader />}
+      </AnimatePresence>
       <Navbar />
       <Hero />
       <Services />

@@ -1,6 +1,14 @@
-import { motion } from 'framer-motion'
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 
 function Contact() {
+  const [formSubmitted, setFormSubmitted] = useState(false)
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    setFormSubmitted(true)
+  }
+
   return (
     <section id="contact" className="section-padding bg-dark-900/50">
       <div className="max-w-7xl mx-auto">
@@ -74,47 +82,81 @@ function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <form onSubmit={(e) => e.preventDefault()} className="space-y-5">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-primary-200 mb-2">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  className="w-full px-4 py-3 bg-dark-950/50 border border-primary-500/20 rounded-lg text-white placeholder-primary-200/40 focus:outline-none focus:border-primary-500/50 transition-colors"
-                  placeholder="Your name"
-                />
-              </div>
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-primary-200 mb-2">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  className="w-full px-4 py-3 bg-dark-950/50 border border-primary-500/20 rounded-lg text-white placeholder-primary-200/40 focus:outline-none focus:border-primary-500/50 transition-colors"
-                  placeholder="your@email.com"
-                />
-              </div>
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-primary-200 mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  rows={4}
-                  className="w-full px-4 py-3 bg-dark-950/50 border border-primary-500/20 rounded-lg text-white placeholder-primary-200/40 focus:outline-none focus:border-primary-500/50 transition-colors resize-none"
-                  placeholder="Tell us about your project..."
-                />
-              </div>
-              <button
-                type="submit"
-                className="btn-primary w-full text-center"
-              >
-                Send Message
-              </button>
-            </form>
+            <AnimatePresence mode="wait">
+              {formSubmitted ? (
+                <motion.div
+                  key="success"
+                  className="flex flex-col items-center justify-center text-center py-12"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.4 }}
+                >
+                  <div className="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mb-4">
+                    <svg className="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <h4 className="text-xl font-semibold text-white mb-2">Thanks for reaching out!</h4>
+                  <p className="text-primary-200/70 mb-6">
+                    This form is a demo. Please use WhatsApp or email to contact us directly.
+                  </p>
+                  <button
+                    onClick={() => setFormSubmitted(false)}
+                    className="text-primary-400 hover:text-primary-300 text-sm underline transition-colors"
+                  >
+                    Back to form
+                  </button>
+                </motion.div>
+              ) : (
+                <motion.form
+                  key="form"
+                  onSubmit={handleSubmit}
+                  className="space-y-5"
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <div>
+                    <label htmlFor="name" className="block text-sm font-medium text-primary-200 mb-2">
+                      Name
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      className="w-full px-4 py-3 bg-dark-950/50 border border-primary-500/20 rounded-lg text-white placeholder-primary-200/40 focus:outline-none focus:border-primary-500/50 transition-colors"
+                      placeholder="Your name"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="email" className="block text-sm font-medium text-primary-200 mb-2">
+                      Email
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      className="w-full px-4 py-3 bg-dark-950/50 border border-primary-500/20 rounded-lg text-white placeholder-primary-200/40 focus:outline-none focus:border-primary-500/50 transition-colors"
+                      placeholder="your@email.com"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="message" className="block text-sm font-medium text-primary-200 mb-2">
+                      Message
+                    </label>
+                    <textarea
+                      id="message"
+                      rows={4}
+                      className="w-full px-4 py-3 bg-dark-950/50 border border-primary-500/20 rounded-lg text-white placeholder-primary-200/40 focus:outline-none focus:border-primary-500/50 transition-colors resize-none"
+                      placeholder="Tell us about your project..."
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="btn-primary w-full text-center"
+                  >
+                    Send Message
+                  </button>
+                </motion.form>
+              )}
+            </AnimatePresence>
           </motion.div>
         </div>
       </div>

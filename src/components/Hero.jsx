@@ -1,9 +1,20 @@
-import { Suspense } from 'react'
+import { Suspense, useState, useEffect } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { motion } from 'framer-motion'
 import Scene3D from './Scene3D'
 
 function Hero() {
+  const [reducedMotion, setReducedMotion] = useState(false)
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setReducedMotion(mediaQuery.matches)
+
+    const handler = (event) => setReducedMotion(event.matches)
+    mediaQuery.addEventListener('change', handler)
+    return () => mediaQuery.removeEventListener('change', handler)
+  }, [])
+
   return (
     <section id="hero" className="relative w-full h-screen overflow-hidden">
       {/* 3D Canvas Background */}
@@ -11,6 +22,7 @@ function Hero() {
         <Canvas
           camera={{ position: [0, 0, 6], fov: 60 }}
           dpr={[1, 2]}
+          frameloop={reducedMotion ? 'demand' : 'always'}
         >
           <Suspense fallback={null}>
             <Scene3D />
