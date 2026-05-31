@@ -1,0 +1,32 @@
+{
+  "project_type": "React + Vite SPA with Three.js (React Three Fiber)",
+  "language": "JavaScript/JSX",
+  "build_system": "Vite via npm",
+  "test_framework": "None (visual/interactive project)",
+  "build_command": "cd /projects/sandbox/KIRO && npm run build",
+  "test_command": "cd /projects/sandbox/KIRO && npm run build",
+  "verification_instructions": "1. Run npm install to install all dependencies. 2. Run npm run build to verify the project compiles without errors. 3. Confirm all required sections exist in the source files.",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "1. Remove existing files (index.html, styles.css, script.js, README.md). 2. Initialize Vite + React project in the directory. 3. Install dependencies: react, react-dom, @react-three/fiber, @react-three/drei, three, framer-motion, tailwindcss, postcss, autoprefixer.",
+  "environment_constraints": "Node.js v22 available via nvm. Full internet access (OPEN_INTERNET). No Docker needed - host-based npm build/dev.",
+  "contribution_requirements": "Replace all existing content. Project must be buildable with npm install && npm run dev.",
+  "key_patterns": "React Three Fiber for 3D scenes, Framer Motion for scroll animations, Tailwind CSS for styling. Dark theme with purple/blue gradients. Glassmorphism UI elements.",
+  "relevant_files": [
+    "src/App.jsx",
+    "src/main.jsx",
+    "src/components/Hero.jsx",
+    "src/components/Services.jsx",
+    "src/components/Portfolio.jsx",
+    "src/components/About.jsx",
+    "src/components/Contact.jsx",
+    "src/components/Footer.jsx",
+    "src/components/Navbar.jsx",
+    "src/components/Loader.jsx",
+    "src/components/Scene3D.jsx",
+    "index.html",
+    "vite.config.js",
+    "tailwind.config.js",
+    "package.json"
+  ],
+  "directory_structure": "Standard Vite React project: index.html at root, src/ for components and styles, public/ for static assets"
+}
